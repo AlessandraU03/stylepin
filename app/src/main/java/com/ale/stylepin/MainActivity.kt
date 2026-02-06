@@ -3,45 +3,24 @@ package com.ale.stylepin
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.ale.stylepin.ui.theme.StylepinTheme
+import com.ale.stylepin.core.navigation.NavigationWrapper
+import com.ale.stylepin.features.auth.navigation.AuthNavGraph
+// Importa HomeNavGraph cuando lo tengas listo
+// import com.ale.stylepin.features.home.navigation.HomeNavGraph
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
+        // Creamos la lista de grafos que queremos cargar
+        val navGraphs = listOf(
+            AuthNavGraph()
+            // HomeNavGraph() // Agrégalo aquí cuando lo crees
+        )
+
         setContent {
-            StylepinTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+            // Llamamos al Wrapper que configuramos en core
+            NavigationWrapper(navGraphs)
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    StylepinTheme {
-        Greeting("Android")
     }
 }

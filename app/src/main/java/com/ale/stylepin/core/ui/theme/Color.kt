@@ -1,4 +1,4 @@
-package com.ale.stylepin.ui.theme
+package com.ale.stylepin.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
